@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Version>0.8.0</Version>
+    <AssemblyName>SonaDesk</AssemblyName>
+    <RootNamespace>MicEffects</RootNamespace>
+    <Product>SonaDesk</Product>
+    <AssemblyTitle>SonaDesk</AssemblyTitle>
+    <Description>SonaDesk</Description>
+    <Copyright>Copyright (c) 2026 ekshenXV</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <ApplicationIcon>Desktop/icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NAudioVersion>2.2.1</NAudioVersion>
+    <WebView2Version>1.0.4370.26</WebView2Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The WebView2 libraries are embedded and loaded from memory; nothing is copied next to the program. -->
+    <WebView2LoaderPreference>Static</WebView2LoaderPreference>
+    <ApoBinary Condition="'$(ApoBinary)' == ''">$(MSBuildProjectDirectory)/obj/native/MicEffects.Apo.dll</ApoBinary>
+    <Vst3Binary Condition="'$(Vst3Binary)' == ''">$(MSBuildProjectDirectory)/obj/native/MicEffects.Vst3.dll</Vst3Binary>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="obj/**;bin/**" />
+    <None Remove="Desktop/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="$(NAudioVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="NAudio.Core" Version="$(NAudioVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="$(WebView2Version)" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(PkgNAudio_Wasapi)/lib/netstandard2.0/NAudio.Wasapi.dll" LogicalName="NAudio.Wasapi.dll" />
+    <EmbeddedResource Include="$(PkgNAudio_Core)/lib/netstandard2.0/NAudio.Core.dll" LogicalName="NAudio.Core.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)/lib/net462/Microsoft.Web.WebView2.Core.dll" LogicalName="Microsoft.Web.WebView2.Core.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)/lib/net462/Microsoft.Web.WebView2.WinForms.dll" LogicalName="Microsoft.Web.WebView2.WinForms.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)/runtimes/win-x64/native/WebView2Loader.dll" LogicalName="WebView2Loader.dll" />
+    <EmbeddedResource Include="$(ApoBinary)" LogicalName="MicEffects.Apo.dll" />
+    <EmbeddedResource Include="$(Vst3Binary)" LogicalName="MicEffects.Vst3.dll" />
+    <EmbeddedResource Include="Desktop/tray.ico" LogicalName="tray.ico" />
+    <EmbeddedResource Include="Desktop/update-config.json" LogicalName="update-config.json" />
+    <EmbeddedResource Include="Desktop/index.html;Desktop/app.js;Desktop/locales.js;Desktop/style.css;Desktop/eq-cursor.svg" LogicalName="ui/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Desktop/fonts/*.woff2" LogicalName="ui/fonts/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
